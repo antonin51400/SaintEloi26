@@ -28,14 +28,13 @@
     .result{text-align:center}
     .seat{font-size:1.25rem;font-weight:750;margin:0 0 .9rem}
     .stage{margin:.6rem 0 .4rem;border-radius:.4rem;background:#753d30;color:white;padding:.25rem;font-weight:700;font-size:.8rem;letter-spacing:.11em}
-    .hall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) .48fr repeat(2,minmax(0,1fr));gap:.22rem}
-    .aisle{grid-area:1/4/6/5;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;background:#f7ecdf;border-radius:.25rem;color:#704b3b;font-size:.67rem;font-weight:700;letter-spacing:.09em}
+    .hall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.22rem}
     .table{min-width:0;border:1px solid #dfb9a6;border-radius:.35rem;padding:.32rem .04rem;display:grid;place-items:center;overflow-wrap:anywhere;font-size:clamp(.65rem,2.6vw,.9rem)}
     .table.selected{color:white;background:#813d2b;border-color:#60291e;font-weight:800;box-shadow:inset 0 0 0 1px #60291e}
     footer{text-align:center;color:#704b3b;font-size:.85rem}
   </style>
   <script defer src="code.js"></script>
-  <script defer src="lookup.js"></script>
+  <script defer src="lookup.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -52,7 +51,6 @@
       <h2 tabindex="-1" id="table-title"></h2><p class="seat" id="seat-title"></p>
       <div class="stage">SCÈNE</div>
       <div class="hall" id="hall" role="group" aria-label="Plan de salle, scène en haut">
-        <span class="aisle" aria-hidden="true">ALLÉE</span>
       </div>
     </section>
     <noscript><p class="card">Active JavaScript ou demande ta place à l’accueil.</p></noscript>

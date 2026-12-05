@@ -11,7 +11,7 @@ const slots = [];
 for (let row = 1; row <= 5; row += 1) {
   for (let column = 1; column <= 5; column += 1) {
     const item = document.createElement('span');
-    item.style.gridColumn = column <= 3 ? column : column + 1;
+    item.style.gridColumn = column;
     item.style.gridRow = row;
     const placement = model.lookup(String(column) + row + '1');
     if (placement) {
