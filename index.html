@@ -1159,6 +1159,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{
         <button class="secondary" id="backToLogin" type="button">Retour à la connexion</button>
       </form>
       <p id="loginMessage" role="status"></p>
+      <p style="text-align:center"><a href="placement/">Invité ? Trouver ma place</a></p>
       <details id="accessOptions" class="access-options">
         <summary aria-label="Options" title="Options"><span aria-hidden="true">⚙</span></summary>
         <div class="access-options-body">
@@ -1204,7 +1205,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{
   </div>
 </header>
 
-<div class="toolbar"><button class="primary" id="newReservation">+ Réservation SMS</button><button class="secondary" id="exportButton">Exporter la liste CSV</button><button class="secondary" id="inviteUserButton" type="button" hidden>Inviter un utilisateur</button><button class="primary" id="usersManagerButton" type="button" hidden>Gestion des utilisateurs</button><button class="primary" id="adminDashboardButton" type="button" hidden>Tableau de bord des entrées</button><label id="adminViewControl" class="admin-view-control" hidden for="adminRoleView">Espace actif :
+<div class="toolbar"><a class="secondary" style="padding:8px 10px" href="placement/" target="_blank" rel="noopener">Page invités</a><button class="primary" id="newReservation">+ Réservation SMS</button><button class="secondary" id="exportButton">Exporter la liste CSV</button><button class="secondary" id="inviteUserButton" type="button" hidden>Inviter un utilisateur</button><button class="primary" id="usersManagerButton" type="button" hidden>Gestion des utilisateurs</button><button class="primary" id="adminDashboardButton" type="button" hidden>Tableau de bord des entrées</button><label id="adminViewControl" class="admin-view-control" hidden for="adminRoleView">Espace actif :
 <select id="adminRoleView" aria-label="Choisir la vue de travail">
 <option value="admin">★ Administrateur</option>
 <option value="reservations">Inscriptions et réservations</option>
@@ -1685,5 +1686,5 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="config.js"></script><script src="plan.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="plan.js"></script><script src="placement/code.js"></script><script src="app.js"></script>
 </body></html>

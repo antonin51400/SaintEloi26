@@ -727,8 +727,10 @@ function guestCard(rid,pid,p,r){
  const meta=['admin','entry','viewer'].includes(view)
   ?table+' · '+(p.arrived?'✓ Arrivé':'Non arrivé')+' · '+(p.paid?'✓ Payé':'Non payé')
   :table;
+ const seatCode=check&&p.tableId?window.SaintEloiSeatCode?.codeFor(tableNames[p.tableId],Number(p.seat)):null;
+ const placementCode=seatCode?'<div style="margin-top:3px;font-size:.82rem">Code à donner : <strong>'+seatCode+'</strong></div>':'';
  return `<div class="guest-card ${view!=='placement'&&p.arrived?'arrived':''}" ${place?'draggable="true"':''} data-rid="${rid}" data-pid="${pid}">
-  <div class="guest-info"><div class="guest-name">${esc(p.name)}</div><div class="guest-meta">${meta}</div>${guestTracking(p)}</div>
+  <div class="guest-info"><div class="guest-name">${esc(p.name)}</div><div class="guest-meta">${meta}</div>${placementCode}${guestTracking(p)}</div>
   ${place?`<button class="place" data-action="select" data-rid="${rid}" data-pid="${pid}">Placer →</button>`:''}
   ${check?`<button class="${p.arrived?'on':''}" aria-pressed="${!!p.arrived}" data-action="arrived" data-rid="${rid}" data-pid="${pid}">${p.arrived?'✓ Arrivé':'Arrivée'}</button>`:''}
   ${pay?`<button class="secondary" data-action="payment-note" data-rid="${rid}" data-pid="${pid}">${p.paidForBy?'Modifier le commentaire':'Payé par un tiers / commentaire'}</button>`:''}

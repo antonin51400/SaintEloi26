@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8eee3">
+  <title>Ma place · Saint Éloi 26</title>
+  <style>
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:#f8eee3;color:#4b251e;font:16px/1.45 system-ui,sans-serif}
+    main{max-width:38rem;padding:1.75rem 1rem;margin:auto}
+    header{text-align:center;margin-bottom:1.5rem}
+    .brand{margin:0 0 .45rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#7a3928}
+    h1,h2{font-family:Georgia,serif;line-height:1.08;margin:.2rem 0 .6rem}
+    h1{font-size:clamp(2rem,7vw,3rem)}
+    h2{font-size:clamp(1.75rem,7vw,2.4rem)}
+    p{margin:.5rem 0}
+    .card{background:#fffaf4;border:1px solid #deb3a1;border-radius:1rem;padding:1rem;margin:0 0 1rem;box-shadow:0 4px 14px #7135220e}
+    label{display:block;font-weight:700}
+    .input-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.55rem}
+    input,button{font:inherit;border:1px solid #9c5541;border-radius:.65rem;min-height:3rem;padding:.5rem .85rem}
+    input{flex:1 1 5rem;min-width:5rem;background:white;color:#4b251e;font-size:1.25rem}
+    button{background:#813d2b;color:white;font-weight:700;flex:0 0 auto;cursor:pointer}
+    :focus-visible{outline:3px solid #8a4224;outline-offset:3px}
+    #message:not(:empty){margin:.65rem 0 0;font-weight:650;color:#9c281f}
+    .result{text-align:center}
+    .seat{font-size:1.25rem;font-weight:750;margin:0 0 .9rem}
+    .stage{margin:.6rem 0 .4rem;border-radius:.4rem;background:#753d30;color:white;padding:.25rem;font-weight:700;font-size:.8rem;letter-spacing:.11em}
+    .hall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) .48fr repeat(2,minmax(0,1fr));gap:.22rem}
+    .aisle{grid-area:1/4/6/5;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;background:#f7ecdf;border-radius:.25rem;color:#704b3b;font-size:.67rem;font-weight:700;letter-spacing:.09em}
+    .table{min-width:0;border:1px solid #dfb9a6;border-radius:.35rem;padding:.32rem .04rem;display:grid;place-items:center;overflow-wrap:anywhere;font-size:clamp(.65rem,2.6vw,.9rem)}
+    .table.selected{color:white;background:#813d2b;border-color:#60291e;font-weight:800;box-shadow:inset 0 0 0 1px #60291e}
+    footer{text-align:center;color:#704b3b;font-size:.85rem}
+  </style>
+  <script defer src="code.js"></script>
+  <script defer src="lookup.js"></script>
+</head>
+<body>
+  <main>
+    <header><p class="brand">Saint Éloi 26</p><h1>Trouve ta place</h1><p>Utilise le code à 3 chiffres donné à l’accueil.</p></header>
+    <form class="card" id="seat-form" novalidate>
+      <label for="seat-code">Code de placement</label>
+      <div class="input-row">
+        <input id="seat-code" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="123" aria-describedby="message">
+        <button type="submit">Voir ma place</button>
+      </div>
+      <p id="message" role="alert"></p>
+    </form>
+    <section class="card result" id="result" aria-labelledby="table-title" hidden>
+      <h2 tabindex="-1" id="table-title"></h2><p class="seat" id="seat-title"></p>
+      <div class="stage">SCÈNE</div>
+      <div class="hall" id="hall" role="group" aria-label="Plan de salle, scène en haut">
+        <span class="aisle" aria-hidden="true">ALLÉE</span>
+      </div>
+    </section>
+    <noscript><p class="card">Active JavaScript ou demande ta place à l’accueil.</p></noscript>
+    <footer>Un doute ? L’équipe d’accueil peut t’aider.</footer>
+  </main>
+</body>
+</html>
